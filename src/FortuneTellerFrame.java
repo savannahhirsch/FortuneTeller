@@ -49,7 +49,9 @@ public class FortuneTellerFrame extends JFrame {
 
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(400, 600);
+        Toolkit toolkit = Toolkit.getDefaultToolkit();   // get the toolkit
+        Dimension screenSize = toolkit.getScreenSize();
+        setSize(screenSize.width * 3 / 4, screenSize.height * 3 / 4);
         setVisible(true);
 
 
@@ -59,7 +61,6 @@ public class FortuneTellerFrame extends JFrame {
         controlPnl = new JPanel();
         mainPnl.add(controlPnl, BorderLayout.SOUTH);
         controlPnl.setLayout(new GridLayout(1, 2));
-
         fortuneBtn = new JButton("Read My Fortune");
         quitBtn = new JButton("Quit");
 
@@ -90,6 +91,7 @@ public class FortuneTellerFrame extends JFrame {
         scroller = new JScrollPane(fortuneDisplay);
         displayPnl.add(scroller);
         mainPnl.add(displayPnl, BorderLayout.CENTER);
+        fortuneDisplay.setFont(new Font("Times", Font.PLAIN, 16));
 
     }
 
@@ -99,6 +101,7 @@ public class FortuneTellerFrame extends JFrame {
         tellerIcon = new ImageIcon("fortune.jpg");
 
         iconLbl = new JLabel("Fortune Teller", tellerIcon,  JLabel.CENTER);
+        iconLbl.setFont(new Font("Serif", Font.BOLD, 48));
         iconLbl.setVerticalTextPosition(JLabel.BOTTOM);
         iconLbl.setHorizontalTextPosition(JLabel.CENTER);
 
